@@ -2,6 +2,7 @@ const { DateTime } = require("luxon");
 
 module.exports = function(eleventyConfig) {
 
+  eleventyConfig.ignores.add("_includes/**");
   eleventyConfig.addPassthroughCopy("assets");
   eleventyConfig.addPassthroughCopy("forms");
   eleventyConfig.addPassthroughCopy("_redirects");

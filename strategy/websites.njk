@@ -1,41 +1,53 @@
 ---
-title: Small Business Website Design | Thomas Web Group
+title: Small Business Website Design & Hosting | Thomas Web Group
 description: Professional websites for small businesses, built to communicate your services clearly, support customer inquiries, and improve visibility in search.
 layout: 'base.njk'
 permalink: /websites/
 ---
 
-<main class="main page-shell">
+<main id="main-content" class="main page-shell">
   <section class="page-intro">
-    <div class="container">
-      <div class="page-kicker">Website Design &amp; Development</div>
-      <h1>A Better Website for a Growing Business</h1>
-      <p>Your website should do more than look professional. It should explain what you offer, make it easy for customers to reach you, and support your business as it grows.</p>
+    <div class="container page-feature">
+      <div data-page-motion>
+        <div class="page-kicker">Website Design &amp; Hosting</div>
+        <h1>Turn website visits <span class="heading-accent">into inquiries</span></h1>
+        <p>We design, build, host, and maintain websites for small businesses. We set up contact and quote-request forms, connect them to your CRM, and <a class="inline-link" href="/google-tag-manager-ga4/">track submissions and phone clicks</a>.</p>
+        <div class="page-actions"><a class="button-primary" href="/contact/#project-inquiry">Get a Project Quote</a><a class="button-secondary" href="/work/">View Our Work</a></div>
+      </div>
+      <figure class="page-media page-media-screen" data-page-motion>
+        <figcaption><i class="bi bi-window" aria-hidden="true"></i> Smoky Mountain Acres</figcaption>
+        {% include 'farm-preview.njk' %}
+      </figure>
     </div>
   </section>
 
   <section class="section-block">
     <div class="container">
-      <div class="section-heading">
+      <div class="section-heading" data-page-motion>
         <div class="section-kicker">What We Build</div>
         <h2>Websites Built Around Your Business</h2>
       </div>
 
-      <div class="info-grid">
-        <article class="info-card">
-          <div class="step-number">01</div>
+      <div class="info-grid service-card-layout service-card-layout--four">
+        <article class="info-card" data-page-motion>
+          <span class="service-icon"><i class="bi bi-window" aria-hidden="true"></i></span>
           <h3>Professional Website Design</h3>
           <p>A mobile-friendly website that presents your business professionally and makes your services easy to understand.</p>
         </article>
-        <article class="info-card">
-          <div class="step-number">02</div>
+        <article class="info-card" data-page-motion>
+          <span class="service-icon"><i class="bi bi-search" aria-hidden="true"></i></span>
           <h3>Google &amp; AI Search Visibility</h3>
           <p>Clear website structure, useful content, and search-friendly technical foundations that help search engines and AI tools understand your business.</p>
         </article>
-        <article class="info-card">
-          <div class="step-number">03</div>
+        <article class="info-card" data-page-motion>
+          <span class="service-icon"><i class="bi bi-ui-checks" aria-hidden="true"></i></span>
           <h3>Lead Generation &amp; Online Quotes</h3>
-          <p>Make it easier for potential customers to request estimates, ask questions, and take the next step toward hiring you.</p>
+          <p>Give visitors a clear next step. Capture the right details in a form and route the inquiry into your CRM or the place your team already tracks leads.</p>
+        </article>
+        <article class="info-card" data-page-motion>
+          <span class="service-icon"><i class="bi bi-hdd-network" aria-hidden="true"></i></span>
+          <h3>Hosting &amp; Maintenance</h3>
+          <p>Get your website online and keep it current with hosting and maintenance options after launch.</p>
         </article>
       </div>
     </div>
@@ -43,27 +55,27 @@ permalink: /websites/
 
   <section class="section-block">
     <div class="container">
-      <div class="section-heading">
+      <div class="section-heading" data-page-motion>
         <div class="section-kicker">Our Process</div>
         <h2>From Idea to Launch</h2>
       </div>
       <div class="process-steps">
-        <article class="step-card">
+        <article class="step-card" data-page-motion>
           <div class="step-number">01</div>
           <h3>Understand Your Business</h3>
           <p>We start by discussing your services, customers, existing website, and what you want the new website to accomplish.</p>
         </article>
-        <article class="step-card">
+        <article class="step-card" data-page-motion>
           <div class="step-number">02</div>
           <h3>Plan the Website</h3>
           <p>We outline the pages, functionality, and content needed to present your business clearly and support your goals.</p>
         </article>
-        <article class="step-card">
+        <article class="step-card" data-page-motion>
           <div class="step-number">03</div>
           <h3>Design &amp; Build</h3>
           <p>We build the website around the agreed requirements, with attention to mobile usability, performance, and customer experience.</p>
         </article>
-        <article class="step-card">
+        <article class="step-card" data-page-motion>
           <div class="step-number">04</div>
           <h3>Review &amp; Launch</h3>
           <p>After reviewing the finished website and addressing agreed changes, we prepare it for launch and confirm the next steps.</p>
@@ -74,12 +86,12 @@ permalink: /websites/
 
   <section class="section-block">
     <div class="container">
-      <div class="section-heading">
+      <div class="section-heading" data-page-motion>
         <div class="section-kicker">Our Work</div>
         <h2>Websites We've Built</h2>
       </div>
       <div class="project-grid two-projects">
-        <article class="project-card">
+        <article class="project-card" data-page-motion>
           <div class="card-top"><span class="card-icon"><i class="bi bi-folder2-open" aria-hidden="true"></i></span></div>
           <h3><a href="/work/dad-cuts-grass/">Dad Cuts Grass</a></h3>
           <p>A lawn care website built around a simpler customer experience, including online quoting that helps prospective customers request service without waiting for a callback.</p>
@@ -90,7 +102,7 @@ permalink: /websites/
           </div>
           <a class="project-cta" href="/work/dad-cuts-grass/">View Project <span aria-hidden="true">→</span></a>
         </article>
-        <article class="project-card">
+        <article class="project-card" data-page-motion>
           <div class="card-top"><span class="card-icon"><i class="bi bi-folder2-open" aria-hidden="true"></i></span></div>
           <h3><a href="/work/smoky-mountain-acres/">Smoky Mountain Acres</a></h3>
           <p>A custom farm website with livestock listings, availability tracking, and an easy-to-manage content system for keeping the website current.</p>
@@ -107,35 +119,40 @@ permalink: /websites/
 
   <section class="section-block">
     <div class="container">
-      <div class="section-heading">
+      <div class="section-heading" data-page-motion>
         <div class="section-kicker">Common Questions</div>
         <h2>Website Questions, Answered</h2>
       </div>
+      {% set questions = [
+        ["What does small-business website design include?","We plan the pages, design the site for phones and desktops, and build the forms or other features agreed in the project scope. We review the finished site with you before launch."],
+        ["Can you improve a website I already have?","Yes. We review the existing site, its platform, and where visitors get stuck. Depending on what we find, we may recommend targeted improvements or a redesign."],
+        ["Do you offer website hosting and maintenance?","Yes. We can help set up hosting and discuss ongoing maintenance after launch. The scope can include items such as site updates and content changes, depending on how the site is built and what you need."],
+        ["Can website quote requests go directly into my CRM?","Yes, if your form and CRM support the connection. We can map fields, send inquiries into the CRM, and set up assignments or reminders so your team knows who should respond.","/crm-business-systems/#integrations","Website and CRM integrations"],
+        ["What can make a website convert more visitors into inquiries?","Start with clear service pages, a visible next step, and a form that asks only for the information you need. We also look at what happens after submission so inquiries reach someone who can respond."],
+        ["Will a new website help people find my business on Google?","Clear page titles, helpful service descriptions, mobile usability, and crawlable pages give search engines useful information. Search inclusion and rankings also depend on factors outside the website."],
+        ["Can my team update the site after launch?","Yes, when editable content is part of the scope. We can give your team a way to update agreed items such as listings or project details without editing site code.","/work/smoky-mountain-acres/","See the farm website example"],
+        ["How much does a small-business website cost?","The quote depends on the pages, content, forms, hosting, and any integrations involved. Share your current site and what you need it to do so we can discuss the scope.","/contact/#project-inquiry","Request a project quote"]
+      ] %}
       <div class="faq-list">
-        <article class="faq-item">
-          <h3>Can you improve my existing website?</h3>
-          <p>Yes. Depending on its current setup and condition, we can improve an existing website or recommend rebuilding it. We'll review what you already have before recommending an approach.</p>
+        {% for item in questions %}
+        <article class="faq-item" data-page-motion>
+          <h3>{{ item[0] }}</h3>
+          <p>{{ item[1] }}</p>
+          {% if item[2] %}<a class="inline-link" href="{{ item[2] }}">{{ item[3] }}</a>{% endif %}
         </article>
-        <article class="faq-item">
-          <h3>Will my website help people find me on Google?</h3>
-          <p>We build websites with search-friendly foundations, including clear structure, relevant content, and technical best practices. We can also help improve visibility in Google and AI-powered search experiences. Search rankings and traffic aren't guaranteed.</p>
-        </article>
-        <article class="faq-item">
-          <h3>How much does a new website cost?</h3>
-          <p>That depends on the website's size, features, content, and existing systems. Once we understand what your business needs, we can recommend a practical scope and provide a project quote.</p>
-        </article>
+        {% endfor %}
       </div>
     </div>
   </section>
 
   <section class="section-block">
     <div class="container">
-      <div class="cta-panel">
+      <div class="cta-panel" data-page-motion>
         <div>
           <div class="page-kicker">Your Next Website</div>
-          <h2>Ready for a Website That Works Harder?</h2>
+          <h2>What should happen after a visitor lands on your site?</h2>
         </div>
-        <a class="button-primary" href="/contact/">Get a Project Quote</a>
+        <a class="button-primary" href="/contact/#project-inquiry">Get a Project Quote</a>
       </div>
     </div>
   </section>

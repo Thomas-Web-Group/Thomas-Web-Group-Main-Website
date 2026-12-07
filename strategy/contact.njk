@@ -5,12 +5,12 @@ layout: 'base.njk'
 permalink: /contact/
 ---
 
-<main class="main page-shell">
+<main id="main-content" class="main page-shell">
   <section class="page-intro">
-    <div class="container">
+    <div class="container" data-page-motion>
       <div class="page-kicker">Get in Touch</div>
-      <h1>Tell Us About Your Project</h1>
-      <p>Whether you need a better website, more consistent online visibility, or help organizing your business systems, tell us a little about what you're working on.</p>
+      <h1>Tell Us About <span class="heading-accent">Your Project</span></h1>
+      <p>Use this form to request a quote for website design, CRM, or systems work. Include the tools you use today and the work you want done.</p>
     </div>
   </section>
 
@@ -21,13 +21,13 @@ permalink: /contact/
         <h2>Let's Talk About Your Business</h2>
         <p>Share your goals, challenges, or ideas. We'll review the details and discuss what kind of solution may make sense.</p>
         <ul>
-          <li>Email: raymond@thomaswebgroup.com</li>
-          <li>Phone: (423) 225-8787</li>
+          <li><a href="mailto:raymond@thomaswebgroup.com">raymond@thomaswebgroup.com</a></li>
+          <li>{% include 'phone-link.njk' %}</li>
           <li>Location: East Tennessee</li>
         </ul>
       </aside>
 
-      <div class="contact-panel">
+      <div id="project-inquiry" tabindex="-1" class="contact-panel" data-page-motion>
         <div class="section-kicker">Business Assessment</div>
         <h2>Tell Us About Your Business</h2>
         <p>No technical knowledge needed. Just tell us what's working, what could be better, and what you'd like to accomplish.</p>

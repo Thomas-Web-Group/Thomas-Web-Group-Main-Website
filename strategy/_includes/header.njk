@@ -2,21 +2,24 @@
   <div class="header-container container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
 
     <a href="/" class="logo d-flex align-items-center me-auto me-xl-0" aria-label="Thomas Web Group home">
+      <img class="brand-mark" src="/assets/img/twg-mark.svg" width="40" height="40" alt="" aria-hidden="true">
       <span class="brand-wordmark"><span>Thomas</span> <span>Web Group</span></span>
     </a>
 
     <nav id="navmenu" class="navmenu">
       <ul>
-        <li><a href="/" class="{% if page.url == '/' %}active{% endif %}"><span class="nav-number">01</span> Home</a></li>
-        <li><a href="/websites/" class="{% if page.url == '/websites/' %}active{% endif %}"><span class="nav-number">02</span> Websites</a></li>
-        <li><a href="/work/" class="{% if page.url == '/work/' %}active{% endif %}"><span class="nav-number">03</span> Work</a></li>
-        <li><a href="/about/" class="{% if page.url == '/about/' %}active{% endif %}"><span class="nav-number">04</span> About</a></li>
-        <li><a href="/contact/" class="{% if page.url == '/contact/' %}active{% endif %}"><span class="nav-number">05</span> Contact</a></li>
-        <li class="mobile-quote"><a class="btn-getstarted" href="/contact/">Get a Project Quote</a></li>
+        <li><a href="/" {% if page.url == '/' %}class="active" aria-current="page"{% endif %}>Home</a></li>
+        <li><a href="/websites/" {% if page.url == '/websites/' %}class="active" aria-current="page"{% endif %}>Websites</a></li>
+        <li><a href="/crm-business-systems/" {% if page.url == '/crm-business-systems/' %}class="active" aria-current="page"{% endif %}>CRM Solutions</a></li>
+        <li><a href="/work/" {% if page.url == '/work/' %}class="active" aria-current="page"{% elif page.url == '/work/dad-cuts-grass/' or page.url == '/work/smoky-mountain-acres/' %}class="active" aria-current="location"{% endif %}>Work</a></li>
+        <li><a href="/about/" {% if page.url == '/about/' %}class="active" aria-current="page"{% endif %}>About</a></li>
+        <li><a href="/contact/" {% if page.url == '/contact/' %}class="active" aria-current="page"{% endif %}>Contact</a></li>
+        <li class="mobile-quote">{% if page.url != '/contact/' %}<a class="btn-getstarted" href="/contact/#project-inquiry">Get a Project Quote</a>{% endif %} {% include 'phone-link.njk' %}</li>
       </ul>
     </nav>
 
-    <a class="btn-getstarted" href="/contact/">Get a Project Quote</a>
+    <span class="header-phone">{% include 'phone-link.njk' %}</span>
+    {% if page.url != '/contact/' %}<a class="btn-getstarted" href="/contact/#project-inquiry">Get a Project Quote</a>{% endif %}
     <button class="mobile-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="navmenu">
       <i class="bi bi-list" aria-hidden="true"></i>
     </button>

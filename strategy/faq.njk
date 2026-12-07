@@ -5,47 +5,41 @@ layout: 'base.njk'
 permalink: /faq/
 ---
 
-<main class="main">
-  <section id="faq" class="portfolio-details section">
-    <div class="container section-title" data-aos="fade-up">
-      <h2>Frequently Asked Questions</h2>
-      <div><span>Websites, Marketing,</span> <span class="description-title">and Business Systems</span></div>
+<main id="main-content" class="main page-shell">
+  <section class="page-intro">
+    <div class="container" data-page-motion>
+      <p class="page-kicker">Frequently asked questions</p>
+      <h1>Questions About <span class="heading-accent">Working With Us</span></h1>
+      <p>Answers about website design and hosting, CRM setup, integrations, and project quotes.</p>
     </div>
-    <div class="container" data-aos="fade-up" data-aos-delay="100">
-      <div class="row justify-content-center">
-        <div class="col-lg-10">
-          <div class="portfolio-details-content">
-            <div class="project-overview">
-              <h1>Questions About Working With Us</h1>
-              <div class="accordion project-accordion" id="fullFaq">
-                {% set questions = [
-                  ['What services does Thomas Web Group offer?', 'We help small businesses with websites, Google and AI search visibility, social media, customer and lead management, automation, system integrations, and reporting. Services can be combined based on your business needs.'],
-                  ['Can you improve a website I already have?', 'Yes. We can review your current website and discuss improvements or a redesign. The right approach depends on how the existing site is built and what you want it to accomplish.'],
-                  ['Do you help businesses appear on Google and AI search tools?', 'We can improve the content, structure, and technical foundations that help search engines and AI-powered tools understand your business. These efforts support discoverability, but no provider can guarantee specific rankings or recommendations.'],
-                  ['Can you help with HubSpot or another CRM?', 'Yes. We work with customer management systems, including HubSpot, to help organize information, track opportunities, automate follow-up, and connect business tools.'],
-                  ['Do you offer ongoing support?', 'Yes. Depending on the project, ongoing work may include website updates, social media management, CRM administration, automation, or reporting. The specific responsibilities are agreed upon before work begins.'],
-                  ['How much do your services cost?', "Project pricing depends on the work involved. Tell us what you need, and we'll discuss an appropriate scope and quote."],
-                  ['Do you only work with businesses in East Tennessee?', 'East Tennessee is our local market, but many website, CRM, marketing, and automation projects can be handled remotely.'],
-                  ['What happens after I submit a project inquiry?', "We'll review the information you've provided and follow up to discuss your business, what you're trying to accomplish, and the potential next steps."]
-                ] %}
-                {% for item in questions %}
-                <div class="accordion-item" data-aos="fade-up">
-                  <h2 class="accordion-header" id="full-faq-heading-{{ loop.index }}">
-                    <button class="accordion-button {% if not loop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#full-faq-{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="full-faq-{{ loop.index }}"><i class="bi bi-question-circle me-2" aria-hidden="true"></i>{{ item[0] }}</button>
-                  </h2>
-                  <div id="full-faq-{{ loop.index }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}" data-bs-parent="#fullFaq">
-                    <div class="accordion-body"><p>{{ item[1] }}</p></div>
-                  </div>
-                </div>
-                {% endfor %}
-              </div>
-              <div class="text-center mt-5">
-                <h2>Still Have Questions About Your Project?</h2>
-                <a href="/contact/" class="btn btn-primary">Get a Project Quote</a>
-              </div>
-            </div>
+  </section>
+  <section id="faq" class="section-block" aria-label="Common questions">
+    <div class="container">
+      <div class="accordion page-accordion" id="fullFaq">
+        {% set questions = [
+          ["What does Thomas Web Group do?","Thomas Web Group designs websites and business systems for small and midsize businesses. We help teams capture inquiries, keep customer information organized, and connect the tools they use to move leads through the sales pipeline.","/about/","How we work"],
+          ["What is systems design for a small business?","Systems design maps what happens from the first inquiry through the sale, including who owns each step and what information they need. We use that map to align your website, CRM, and day-to-day processes.","/about/","See our approach"],
+          ["Can you migrate customer data to another CRM?","Yes. We review contacts, companies, and deals, map fields to the new CRM, and check a sample of records before moving the full set. The scope depends on what your current system can export.","/crm-business-systems/","CRM setup and migration"],
+          ["Can you clean up a CRM we're already using?","Yes. We can review duplicates, inconsistent fields, and unclear pipeline stages. We agree on cleanup rules with your team before making broader changes.","/crm-business-systems/","Customer data cleanup"],
+          ["Can you connect the apps we already use?","Yes, where the apps support the information and actions you need. We start with built-in connections and straightforward automation for tasks like sending form submissions to the CRM or assigning follow-up.","/crm-business-systems/#integrations","See integration examples"],
+          ["Can you help us track and follow up with leads?","We can define how leads enter the pipeline, who handles each one, and when a follow-up is due. Pipeline stages, assignments, and reminders make it easier for the team to see what needs attention.","/growth-automation/","Business automation and reporting"],
+          ["Do you only work with businesses in East Tennessee?","East Tennessee is our local market. Website, CRM, and workflow projects can also be handled remotely when the work can be reviewed and delivered online."],
+          ["What should I include when requesting a quote?","Tell us what you want to improve, which tools you use today, and where the work gets stuck. A website link, your CRM name, and an example of a typical inquiry can help us define the scope.","/contact/#project-inquiry","Start the contact form"]
+        ] %}
+        {% for item in questions %}
+        <div class="accordion-item" data-page-motion>
+          <h2 class="accordion-header" id="full-faq-heading-{{ loop.index }}">
+            <button class="accordion-button {% if not loop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#full-faq-{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="full-faq-{{ loop.index }}"><i class="bi bi-question-circle me-2" aria-hidden="true"></i>{{ item[0] }}</button>
+          </h2>
+          <div id="full-faq-{{ loop.index }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}" data-bs-parent="#fullFaq">
+            <div class="accordion-body"><p>{{ item[1] }}</p>{% if item[2] %}<p class="mt-2"><a class="inline-link" href="{{ item[2] }}">{{ item[3] }}</a></p>{% endif %}</div>
           </div>
         </div>
+        {% endfor %}
+      </div>
+      <div class="cta-panel mt-5" data-page-motion>
+        <h2>Still Have Questions About Your Project?</h2>
+        <a href="/contact/#project-inquiry" class="button-primary">Get a Project Quote</a>
       </div>
     </div>
   </section>

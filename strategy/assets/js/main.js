@@ -1,6 +1,8 @@
 (function() {
   "use strict";
 
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
   /**
    * Apply .scrolled class to the body as the page is scrolled down
    */
@@ -80,12 +82,25 @@
     e.preventDefault();
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: reducedMotion.matches ? 'instant' : 'smooth'
     });
   });
 
   window.addEventListener('load', toggleScrollTop);
   document.addEventListener('scroll', toggleScrollTop);
+
+  const pageMotion = document.querySelectorAll('[data-home-motion], [data-page-motion]');
+  if (pageMotion.length && !reducedMotion.matches && 'IntersectionObserver' in window) {
+    const motionObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(({ isIntersecting, target }) => {
+        if (!isIntersecting) return;
+        target.classList.add('is-in-view');
+        observer.unobserve(target);
+      });
+    }, { threshold: .2 });
+
+    pageMotion.forEach(element => motionObserver.observe(element));
+  }
 
   /**
    * Animation on scroll function and init
@@ -127,27 +142,9 @@
   });
 
   /**
-   * Correct scrolling position upon page load for URLs containing hash links.
-   */
-  window.addEventListener('load', function(e) {
-    if (window.location.hash) {
-      if (document.querySelector(window.location.hash)) {
-        setTimeout(() => {
-          let section = document.querySelector(window.location.hash);
-          let scrollMarginTop = getComputedStyle(section).scrollMarginTop;
-          window.scrollTo({
-            top: section.offsetTop - parseInt(scrollMarginTop),
-            behavior: 'smooth'
-          });
-        }, 100);
-      }
-    }
-  });
-
-  /**
    * Navmenu Scrollspy
    */
-  let navmenulinks = document.querySelectorAll('.navmenu a');
+  let navmenulinks = document.querySelectorAll('.navmenu a:not(.btn-getstarted)');
 
   function navmenuScrollspy() {
     navmenulinks.forEach(navmenulink => {

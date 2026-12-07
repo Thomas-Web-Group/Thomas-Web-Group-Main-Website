@@ -17,8 +17,9 @@
   <base href="{{ assetRoot }}">
 
   <!-- Favicons -->
-  <link href="assets/img/uploads/logo_dark_transparent_square_cropped.webp" rel="icon">
-  <link href="assets/img/uploads/logo_dark_transparent_square_cropped.webp" rel="apple-touch-icon">
+  <link href="/assets/img/twg-favicon-32.png" rel="icon" type="image/png" sizes="32x32">
+  <link href="/assets/img/twg-mark.svg?v=mint-t" rel="icon" type="image/svg+xml" sizes="any">
+  <link href="/assets/img/twg-touch.png" rel="apple-touch-icon" sizes="180x180">
 
   <!-- Fonts -->
   <link href="https://fonts.googleapis.com" rel="preconnect">
@@ -26,24 +27,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
 
   <!-- Vendor CSS Files -->
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+  <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
 
   <!-- Main CSS File -->
-  <link href="assets/css/main.css" rel="stylesheet">
+  <link href="/assets/css/main.css" rel="stylesheet">
+  {% if page.url == '/' %}<link href="/assets/css/homepage.css" rel="stylesheet">{% else %}<link href="/assets/css/interior.css" rel="stylesheet">{% endif %}
 
 </head>
-<body class="index-page">
+<body class="index-page{% if page.url == '/' %} twg-front{% else %} twg-interior{% endif %}">
 
+  <a class="twg-skip" href="{{ page.url }}#main-content">Skip to content</a>
   {% include 'header.njk' %}
   {{ content | safe }}
   {% include 'footer.njk' %}
 
-  {% if page.url == '/' %}
-  <script>console.log("Welcome to TWG");</script>
-  {% endif %}
 </body>
 </html>

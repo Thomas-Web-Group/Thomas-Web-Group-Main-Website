@@ -1,10 +1,9 @@
-</main>
-
 <footer id="footer" class="site-footer">
-  <div class="container footer-inner">
+  <div class="container footer-inner"{% if page.url == '/' %} data-home-motion{% else %} data-page-motion{% endif %}>
     <div class="footer-brand">
-      <a href="/" class="brand-wordmark">Thomas Web Group</a>
-      <p>Thomas Web Group helps small businesses build better websites, reach more customers, and simplify everyday operations through practical marketing and business systems.</p>
+      <a href="/" class="brand-lockup" aria-label="Thomas Web Group home"><img class="brand-mark" src="/assets/img/twg-mark.svg" width="40" height="40" alt="" aria-hidden="true"><span class="brand-wordmark"><span>Thomas</span> <span>Web Group</span></span></a>
+      <p>We design systems that connect your website, CRM, and day-to-day processes so leads reach the right person and your team knows what to do next.</p>
+      {% if page.url != '/contact/' %}<a class="button-primary" href="/contact/#project-inquiry">Tell Us About Your Project</a>{% endif %}
     </div>
 
     <div class="footer-links">
@@ -13,6 +12,8 @@
         <ul>
           <li><a href="/">Home</a></li>
           <li><a href="/websites/">Websites</a></li>
+          <li><a href="/crm-business-systems/">CRM Solutions</a></li>
+          <li><a href="/google-tag-manager-ga4/">Google Tag Manager &amp; GA4</a></li>
           <li><a href="/work/">Work</a></li>
         </ul>
       </div>
@@ -20,8 +21,8 @@
         <h4>Company</h4>
         <ul>
           <li><a href="/about/">About</a></li>
+          <li><a href="/faq/">FAQ</a></li>
           <li><a href="/contact/">Contact</a></li>
-          <li><a href="/contact/">Get a Project Quote</a></li>
         </ul>
       </div>
     </div>
@@ -30,27 +31,27 @@
       <h4>Contact</h4>
       <ul>
         <li><a href="mailto:raymond@thomaswebgroup.com">raymond@thomaswebgroup.com</a></li>
-        <li><a href="tel:+14232258787">(423) 225-8787</a></li>
+        <li>{% include 'phone-link.njk' %}</li>
         <li>East Tennessee</li>
       </ul>
     </div>
   </div>
 
-  <div class="container footer-meta">
+  <div class="container footer-meta"{% if page.url == '/' %} data-home-motion{% else %} data-page-motion{% endif %}>
     <span>© {{ currentYear }} Thomas Web Group</span>
     <span><a href="/privacy-policy/">Privacy Policy</a> · <a href="/terms/">Terms</a></span>
   </div>
 </footer>
 
-<a href="#header" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Back to top">
+<a href="{{ page.url }}#header" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center" aria-label="Back to top">
   <i class="bi bi-arrow-up-short" aria-hidden="true"></i>
 </a>
 
 <div id="preloader"></div>
 
-<script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-<script src="assets/vendor/php-email-form/validate.js"></script>
-<script src="assets/vendor/aos/aos.js"></script>
-<script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
-<script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
-<script src="assets/js/main.js"></script>
+<script src="/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/assets/vendor/php-email-form/validate.js"></script>
+<script src="/assets/vendor/aos/aos.js"></script>
+<script src="/assets/vendor/swiper/swiper-bundle.min.js"></script>
+<script src="/assets/vendor/glightbox/js/glightbox.min.js"></script>
+<script src="/assets/js/main.js"></script>
