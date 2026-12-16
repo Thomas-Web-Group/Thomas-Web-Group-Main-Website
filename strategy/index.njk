@@ -25,12 +25,39 @@ layout: 'base.njk'
       </div>
 
       <figure class="twg-flow" data-home-motion>
-        <figcaption>Example workflow <span>Website inquiry to follow-up</span></figcaption>
-        <ol>
-          <li><i class="bi bi-window" aria-hidden="true"></i><div><strong>Website</strong><span>A customer requests a quote</span></div></li>
-          <li><i class="bi bi-database-check" aria-hidden="true"></i><div><strong>Integration</strong><span>Match the inquiry to a contact</span></div></li>
-          <li><i class="bi bi-kanban" aria-hidden="true"></i><div><strong>CRM</strong><span>Assign the lead for follow-up</span></div></li>
-        </ol>
+        <figcaption class="visually-hidden">The website exchanges data with the CRM and business tools. Marketing and data analytics also exchange data with the CRM through the integration layer. AI can assist with work across these connected systems.</figcaption>
+        <div class="twg-flow-node twg-flow-website">
+          <i class="bi bi-window" aria-hidden="true"></i>
+          <div><strong>Website</strong><span>Captures customer data</span></div>
+        </div>
+        <div class="twg-flow-layer">
+          <span class="twg-flow-layer-label" aria-hidden="true">Integration layer</span>
+          <a class="twg-flow-ai" href="/#ai-for-business"><span class="bi bi-stars" aria-hidden="true"></span> AI across tools</a>
+          <div class="twg-flow-connectors" aria-hidden="true">
+            <span class="twg-flow-pulse" data-pulse-source="website"></span>
+            <span class="twg-flow-pulse" data-pulse-source="website" data-pulse-side="right"></span>
+            <span class="twg-flow-pulse" data-pulse-source="crm"></span>
+            <span class="twg-flow-pulse" data-pulse-source="tools" data-pulse-side="right"></span>
+          </div>
+          <ul class="twg-flow-branches" role="list">
+            <li class="twg-flow-node">
+              <i class="bi bi-kanban" aria-hidden="true"></i>
+              <div><strong>CRM</strong><small>Contacts &amp; sales</small></div>
+              <div class="twg-flow-exchange" aria-hidden="true">
+                <span class="twg-flow-pulse" data-pulse-source="crm"></span>
+                <span class="twg-flow-pulse" data-pulse-source="marketing"></span>
+              </div>
+            </li>
+            <li class="twg-flow-node">
+              <i class="bi bi-grid" aria-hidden="true"></i>
+              <div><strong>Business tools</strong><small>Billing &amp; booking</small></div>
+            </li>
+            <li class="twg-flow-node twg-flow-marketing">
+              <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+              <div><strong>Marketing &amp; data analytics</strong><small>Campaigns &amp; reporting</small></div>
+            </li>
+          </ul>
+        </div>
       </figure>
     </div>
   </section>
@@ -103,6 +130,34 @@ layout: 'base.njk'
         <p>Build a mobile-friendly website that makes it easy to request a quote or get in touch. Get help with hosting and maintenance after launch.</p>
         <a href="/websites/">Explore website services</a>
       </article>
+    </div>
+  </section>
+
+  <section id="ai-for-business" class="twg-ai" aria-labelledby="ai-title">
+    <div class="twg-wrap twg-section twg-ai-grid">
+      <div class="twg-ai-copy">
+        <p class="twg-label">AI setup &amp; training</p>
+        <h2 id="ai-title">Put AI to work in your business.</h2>
+        <p>We can help you find the highest leverage uses for AI in your business to get more done and grow revenue.</p>
+        <div class="twg-actions">
+          <a class="twg-button" href="/contact/#project-inquiry">Talk about AI for your business</a>
+        </div>
+      </div>
+
+      <ul class="twg-ai-examples" role="list" aria-label="Ways to use AI in your business">
+        <li>
+          <i class="bi bi-chat-square-text" aria-hidden="true"></i>
+          <div><strong>Follow up on leads</strong><p>Draft replies using website inquiries and CRM notes.</p></div>
+        </li>
+        <li>
+          <i class="bi bi-pencil-square" aria-hidden="true"></i>
+          <div><strong>Draft campaign content</strong><p>Use a campaign brief to start an email or social post.</p></div>
+        </li>
+        <li>
+          <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
+          <div><strong>Review business reports</strong><p>Summarize changes and flag patterns to look into.</p></div>
+        </li>
+      </ul>
     </div>
   </section>
 

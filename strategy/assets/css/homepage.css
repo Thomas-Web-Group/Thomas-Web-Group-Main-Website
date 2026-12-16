@@ -112,6 +112,10 @@
 .twg-button-outline:hover { background: #193347; color: var(--twg-ink); border-color: var(--twg-accent); }
 
 .twg-flow {
+  --branch-gap: clamp(28px, 3vw, 40px);
+  --branch-row-gap: 24px;
+  --connector-color: #69ae9e;
+  --connector-height: 34px;
   margin: 0;
   padding: clamp(20px, 3.2vw, 42px);
   border: 1px solid #39566a;
@@ -122,33 +126,181 @@
     linear-gradient(145deg, #132436, #0c1625 77%);
   box-shadow: 0 25px 75px #02070e80;
 }
-.twg-flow figcaption { margin-bottom: 25px; color: var(--twg-accent); font-size: .875rem; font-weight: 700; }
-.twg-flow figcaption span { display: block; color: var(--twg-ink); font-size: 1.25rem; margin-top: 4px; }
-.twg-flow ol { display: grid; gap: 20px; list-style: none; margin: 0; padding: 0; }
-.twg-flow li {
+.twg-flow-node {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 10px;
   padding: 12px;
   min-height: 68px;
   border: 1px solid #3a5267;
-  border-radius: 10px;
+  border-radius: 5px 13px 5px 8px;
   background: #111e31;
+  box-shadow: 5px 7px 0 #060c18a1;
 }
-.twg-flow li:last-child { border-color: #539781; }
-.twg-flow li:not(:last-child)::after {
+.twg-flow-website {
+  width: min(100%, 258px);
+  margin-inline: auto;
+  justify-content: center;
+  border-color: #539781;
+  background: #102d30;
+}
+.twg-flow-website span { display: block; color: var(--twg-muted); font-size: .875rem; }
+.twg-flow-connectors {
+  --branch-center: calc((100% - var(--branch-gap)) / 4);
+  position: relative;
+  height: calc(2 * var(--connector-height));
+  pointer-events: none;
+}
+.twg-flow-layer { position: relative; }
+.twg-flow-layer::before {
+  position: absolute;
+  inset: 7px -8px -8px;
+  border: 1px dashed #6ca79e80;
+  border-radius: 7px;
+  background: #72f2cb0a;
+  content: "";
+  pointer-events: none;
+}
+.twg-flow-layer-label {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 0;
+  color: #aedbd5;
+  font-size: .75rem;
+  font-weight: 600;
+}
+.twg-flow-ai {
+  position: absolute;
+  z-index: 2;
+  top: 8px;
+  right: 0;
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 7px;
+  border: 1px solid #548b7f;
+  border-radius: 999px;
+  background: #163332;
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.twg-flow-ai:hover { border-color: var(--twg-accent); background: #21463f; }
+.twg-flow-branches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--branch-row-gap) var(--branch-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.twg-flow-branches li {
+  flex-direction: column;
+  gap: 6px;
+  padding-inline: 3px;
+  text-align: center;
+}
+.twg-flow-branches strong { font-size: clamp(.875rem, 4vw, 1rem); }
+.twg-flow-branches small {
+  display: block;
+  margin-top: 2px;
+  color: var(--twg-muted);
+  font-size: .75rem;
+  line-height: 1.35;
+}
+.twg-flow-branches .twg-flow-marketing {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(100%, 300px);
+  flex-direction: row;
+  justify-content: center;
+  gap: 10px;
+  padding-inline: 10px;
+  text-align: left;
+}
+.twg-flow-exchange {
+  position: absolute;
+  top: 50%;
+  bottom: calc(-1px - var(--branch-row-gap));
+  left: calc(100% + 1px);
+  width: var(--branch-gap);
+  pointer-events: none;
+}
+.twg-flow-connectors::before,
+.twg-flow-connectors::after,
+.twg-flow-exchange::before,
+.twg-flow-exchange::after,
+.twg-flow-branches li:not(.twg-flow-marketing)::before {
   position: absolute;
   content: "";
-  top: 100%;
-  left: 31px;
-  width: 2px;
-  height: 21px;
-  background: linear-gradient(#3e686c, var(--twg-accent), #3e686c) 0 0 / 100% 200%;
+  background: var(--connector-color);
+  pointer-events: none;
 }
-.twg-flow strong, .twg-flow li span { display: block; }
-.twg-flow li span { color: var(--twg-muted); font-size: .875rem; }
-.twg-flow i, .twg-services i {
+.twg-flow-connectors::before,
+.twg-flow-connectors::after { z-index: 1; }
+.twg-flow-connectors::before,
+.twg-flow-branches li:not(.twg-flow-marketing)::before {
+  left: calc(50% - 1px);
+  width: 2px;
+  height: calc(var(--connector-height) + 1px);
+}
+.twg-flow-connectors::before { top: 0; }
+.twg-flow-branches li:not(.twg-flow-marketing)::before { bottom: 100%; }
+.twg-flow-connectors::after {
+  top: calc(50% - 1px);
+  inset-inline: calc(var(--branch-center) - 1px);
+  height: 2px;
+}
+.twg-flow-exchange::before {
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+}
+.twg-flow-exchange::after {
+  top: -1px;
+  inset-inline: 0;
+  height: 2px;
+}
+.twg-flow-pulse {
+  --pulse-end: var(--branch-center);
+  --pulse-core: #ecfff8;
+  --pulse-glow: var(--twg-accent);
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 50%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--pulse-core);
+  box-shadow: 0 0 3px 2px var(--pulse-glow), 0 0 12px var(--pulse-glow);
+  translate: -50% -50%;
+  opacity: 0;
+}
+.twg-flow-pulse[data-pulse-side="right"] { --pulse-end: calc(100% - var(--branch-center)); }
+.twg-flow-pulse[data-pulse-source="crm"] {
+  --pulse-core: #eadfff;
+  --pulse-glow: #bca4ff;
+}
+.twg-flow-pulse[data-pulse-source="tools"] {
+  --pulse-core: #fff0d1;
+  --pulse-glow: #ffc476;
+}
+.twg-flow-pulse[data-pulse-source="marketing"] {
+  --pulse-core: #daf3ff;
+  --pulse-glow: #71c8ff;
+}
+.twg-flow-exchange .twg-flow-pulse {
+  width: 5px;
+  height: 5px;
+}
+.twg-flow i, .twg-services i, .twg-ai-examples i {
   display: grid;
   place-items: center;
   flex: 0 0 40px;
@@ -159,6 +311,7 @@
   color: var(--twg-accent);
   font-size: 1.2rem;
 }
+.twg-flow-branches i { flex-basis: 34px; width: 34px; height: 34px; font-size: 1.05rem; }
 
 .twg-section { padding-block: clamp(58px, 7.5vw, 108px); }
 .twg-section-heading { margin-bottom: 32px; }
@@ -181,6 +334,36 @@
 .twg-services h3 { margin: 18px 0 10px; font-size: 1.45rem; }
 .twg-services p { margin-bottom: 20px; max-width: 51ch; }
 .twg-services a { margin-top: auto; font-weight: 600; text-decoration: underline; }
+
+.twg-ai {
+  border-top: 1px solid var(--twg-line);
+  background: radial-gradient(ellipse at 83% 35%, #173c3a, transparent 52%), #0c1623;
+}
+.twg-ai-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 6vw, 80px);
+}
+.twg-ai-copy h2 { max-width: 15ch; }
+.twg-ai-copy h2 + p { max-width: 51ch; margin-top: 20px; line-height: 1.65; }
+.twg-ai-examples {
+  margin: 0;
+  padding: 0;
+  border: 1px solid #39566a;
+  border-radius: 5px 20px 5px 14px;
+  background: #101e30;
+  box-shadow: 5px 7px 0 #060c18a1;
+  list-style: none;
+}
+.twg-ai-examples li {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: clamp(14px, 2.1vw, 25px);
+}
+.twg-ai-examples li + li { border-top: 1px solid var(--twg-line); }
+.twg-ai-examples p { margin-top: 3px; font-size: .9375rem; }
 
 .twg-work { background: #101a2a; border-block: 1px solid var(--twg-line); }
 .twg-work-grid {
@@ -209,7 +392,7 @@
 .twg-contact-actions { display: grid; justify-items: center; gap: 12px; flex-shrink: 0; }
 
 @media (max-width: 900px) {
-  .twg-hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .twg-hero-grid, .twg-ai-grid { grid-template-columns: minmax(0, 1fr); }
   .twg-desktop-break { display: none; }
   .twg-flow { max-width: 560px; }
 }
@@ -270,40 +453,50 @@
   pointer-events: none;
 }
 
-.twg-flow::after {
-  position: absolute;
-  top: 15px;
-  right: 19px;
-  width: 42px;
-  height: 10px;
-  background: repeating-linear-gradient(112deg, transparent 0 5px, #b4ffe891 5px 7px);
-  content: "";
-  pointer-events: none;
-}
+/* The pointer lights the grid and shifts the diagram's decorative backing. */
+@media (prefers-reduced-motion: no-preference) {
+  .twg-hero::after,
+  .twg-flow::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 300ms ease-out;
+    content: "";
+    pointer-events: none;
+  }
 
-.twg-flow ol { gap: 24px; }
-.twg-flow li {
-  --node-offset: 0px;
-  margin-left: var(--node-offset);
-  border-radius: 5px 13px 5px 8px;
-  box-shadow: 5px 7px 0 #060c18a1;
+  .twg-hero::after {
+    --light-center: var(--hero-light-x, 50%) var(--hero-light-y, 45%);
+    --grid-offset: calc(3 * var(--hero-drift-x, 0px)) calc(3 * var(--hero-drift-y, 0px));
+    background:
+      radial-gradient(circle, #b4ffe899 1.2px, transparent 1.9px) var(--grid-offset) / 28px 28px,
+      linear-gradient(90deg, #79e8cc22 1px, transparent 1px) var(--grid-offset) / 28px 28px,
+      linear-gradient(#79e8cc22 1px, transparent 1px) var(--grid-offset) / 28px 28px,
+      radial-gradient(circle 190px at var(--light-center), transparent 70%, #a3ffdd36 70.5% 71%, transparent 71.5%),
+      radial-gradient(ellipse 390px 300px at var(--light-center), #4fedbd47, #568ae732 53%, transparent 94%);
+    mask-image: radial-gradient(ellipse 430px 330px at var(--light-center), #000 14%, #0009 52%, transparent 96%);
+  }
+
+  .twg-flow::after {
+    --light-center: var(--diagram-light-x, 50%) var(--diagram-light-y, 50%);
+    border-radius: inherit;
+    background:
+      radial-gradient(circle, #cbfff18c 1px, transparent 1.6px) 0 0 / 24px 24px,
+      radial-gradient(ellipse 250px 190px at var(--light-center), #90ffdb66, #74a6ee2e 50%, transparent 90%);
+    mask-image: radial-gradient(ellipse 260px 205px at var(--light-center), #000, transparent 97%);
+  }
+
+  .twg-hero.has-pointer-light::after,
+  .twg-hero.has-pointer-light .twg-flow::after { opacity: 1; }
+
+  @media (min-width: 901px) {
+    .twg-flow::before { transition: transform 260ms ease-out; }
+    .twg-hero.has-pointer-light .twg-flow::before {
+      transform: translate(var(--hero-drift-x, 0px), var(--hero-drift-y, 0px)) rotate(2deg);
+    }
+  }
 }
-.twg-flow li:nth-child(2) {
-  --node-offset: clamp(16px, 3vw, 46px);
-  border-color: #9c9267;
-  background: #222539;
-}
-.twg-flow li:last-child {
-  --node-offset: 8px;
-  background: #102d30;
-}
-.twg-flow li:not(:last-child)::after {
-  height: 26px;
-  left: 30px;
-  transform-origin: top center;
-}
-.twg-flow li:first-child::after { transform: skewX(40deg); }
-.twg-flow li:nth-child(2)::after { transform: skewX(-32deg); }
 
 .twg-section-heading {
   display: grid;
@@ -335,7 +528,7 @@
 
 @media (min-width: 901px) {
   .twg-hero-grid { grid-template-columns: minmax(0, 1.24fr) minmax(0, .9fr); }
-  .twg-flow { margin-top: 40px; }
+  .twg-flow { translate: clamp(12px, 1.4vw, 20px) -16px; }
 
 }
 @media (max-width: 650px) {
@@ -343,43 +536,96 @@
   .twg-contact { background: linear-gradient(145deg, #17373c, #111a28 80%); }
 }
 
-/* One pass through the example workflow, triggered when the panel comes into view. */
+/* Trace the connectors before the data pulses travel to both destinations. */
 @media (prefers-reduced-motion: no-preference) {
   .twg-front {
     --twg-ease: cubic-bezier(.22, .72, .22, 1);
     --twg-scene-ease: cubic-bezier(.37, .12, .25, 1);
   }
 
-  .twg-flow.is-in-view::before { animation: twg-panel-settle 1080ms var(--twg-ease) both; }
-  .twg-flow.is-in-view li {
-    --step-delay: 100ms;
-    --step-entry: -38px;
-    animation: twg-step-arrive 830ms var(--twg-ease) var(--step-delay) both;
+  @media (min-width: 651px) {
+    .twg-flow.is-in-view::before { animation: twg-panel-settle 1080ms var(--twg-ease) both; }
   }
-  .twg-flow.is-in-view li:nth-child(2) { --step-delay: 455ms; --step-entry: 34px; }
-  .twg-flow.is-in-view li:nth-child(3) { --step-delay: 865ms; }
-  .twg-flow.is-in-view li::after {
-    animation: twg-trace-connector 410ms linear calc(var(--step-delay) + 235ms) both;
+  .twg-flow.is-in-view { --website-pulse-timing: 1600ms linear 860ms; }
+  .twg-flow.is-in-view .twg-flow-website {
+    animation: twg-node-arrive 620ms var(--twg-ease) 100ms both;
   }
-  .twg-flow.is-in-view li:last-child i {
-    animation: twg-confirm-step 920ms var(--twg-ease) 1280ms both;
+  .twg-flow.is-in-view .twg-flow-branches {
+    animation: twg-branches-arrive 620ms var(--twg-ease) 600ms both;
+  }
+  .twg-flow.is-in-view .twg-flow-connectors::before {
+    animation: twg-trace-down 270ms linear 260ms both;
+  }
+  .twg-flow.is-in-view .twg-flow-connectors::after {
+    animation: twg-trace-across 260ms linear 530ms both;
+  }
+  .twg-flow.is-in-view .twg-flow-branches li:not(.twg-flow-marketing)::before {
+    animation: twg-trace-down 200ms linear 790ms both;
+  }
+  .twg-flow.is-in-view [data-pulse-source="website"] {
+    animation: twg-data-pulse var(--website-pulse-timing) both;
+  }
+  .twg-flow.is-in-view .twg-flow-connectors [data-pulse-source="tools"] {
+    animation: twg-website-return 1050ms linear 2030ms both;
+  }
+  .twg-flow.is-in-view .twg-flow-connectors [data-pulse-source="crm"] {
+    animation: twg-website-return 1050ms linear 2390ms both;
+  }
+  .twg-flow.is-in-view .twg-flow-exchange [data-pulse-source="crm"] {
+    animation: twg-marketing-exchange 810ms linear 3060ms both;
+  }
+  .twg-flow.is-in-view .twg-flow-exchange [data-pulse-source="marketing"] {
+    animation: twg-marketing-exchange 780ms linear 3900ms reverse both;
+  }
+  .twg-flow.is-in-view .twg-flow-branches li:not(.twg-flow-marketing) i {
+    animation: twg-confirm-node var(--website-pulse-timing);
   }
 
   @keyframes twg-panel-settle {
-    from { rotate: -9deg; translate: 18px -15px; opacity: .2; }
+    from { rotate: -4deg; translate: 0 -10px; opacity: .2; }
   }
-  @keyframes twg-step-arrive {
-    from { translate: var(--step-entry) 16px; scale: .94; opacity: .28; }
+  @keyframes twg-node-arrive {
+    from { translate: 0 -12px; opacity: .9; }
   }
-  @keyframes twg-trace-connector {
-    0% { scale: 1 0; opacity: .35; }
-    65% { opacity: 1; }
-    100% { scale: 1; opacity: .8; }
+  @keyframes twg-branches-arrive {
+    from { opacity: .9; }
   }
-  @keyframes twg-confirm-step {
-    0% { box-shadow: 0 0 0 0 #72f2cb7a; }
-    30% { color: #091820; background-color: var(--twg-accent); }
-    100% { box-shadow: 0 0 0 10px #72f2cb00; }
+  @keyframes twg-trace-down {
+    from { clip-path: inset(0 0 100%); }
+    to { clip-path: inset(0); }
+  }
+  @keyframes twg-trace-across {
+    from { clip-path: inset(0 50%); }
+    to { clip-path: inset(0); }
+  }
+  @keyframes twg-data-pulse {
+    0% { top: 0; left: 50%; opacity: 0; }
+    7% { opacity: 1; }
+    20% { top: 50%; left: 50%; }
+    52% { top: 50%; left: var(--pulse-end); }
+    67% { top: 100%; left: var(--pulse-end); opacity: 1; }
+    77%, 100% { top: 100%; left: var(--pulse-end); opacity: 0; }
+  }
+  @keyframes twg-website-return {
+    0% { top: 100%; left: var(--pulse-end); opacity: 0; }
+    7% { opacity: 1; }
+    24% { top: 50%; left: var(--pulse-end); }
+    76% { top: 50%; left: 50%; }
+    94% { top: 0; left: 50%; opacity: 1; }
+    100% { top: 0; left: 50%; opacity: 0; }
+  }
+  @keyframes twg-marketing-exchange {
+    0% { top: 0; left: 0; opacity: 0; }
+    8% { opacity: 1; }
+    25% { top: 0; left: 50%; }
+    93% { top: 100%; left: 50%; opacity: 1; }
+    100% { top: 100%; left: 50%; opacity: 0; }
+  }
+  @keyframes twg-confirm-node {
+    0%, 66%, 100% { box-shadow: 0 0 0 0 #72f2cb00; }
+    66% { background-color: #173a39; color: var(--twg-accent); }
+    71% { background-color: var(--twg-accent); color: #091820; box-shadow: 0 0 0 3px #72f2cb60; }
+    87% { background-color: #173a39; color: var(--twg-accent); box-shadow: 0 0 0 8px #72f2cb00; }
   }
 
   .twg-button {
@@ -474,7 +720,7 @@
 }
 
 
-/* The hero copy enters as one unit, independent of the workflow. */
+/* The hero copy enters as one unit, independent of the diagram. */
 .twg-title-line { display: inline-block; }
 
 @media (prefers-reduced-motion: no-preference) {

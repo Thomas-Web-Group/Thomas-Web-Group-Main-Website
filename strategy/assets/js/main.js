@@ -102,6 +102,79 @@
     pageMotion.forEach(element => motionObserver.observe(element));
   }
 
+  const flowDiagram = document.querySelector('.twg-flow[data-home-motion]');
+  flowDiagram?.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+
+    flowDiagram.classList.remove('is-in-view');
+    // Flush the class removal so the CSS animations restart when it is restored.
+    void flowDiagram.offsetWidth;
+    flowDiagram.classList.add('is-in-view');
+  });
+
+  const pageLight = document.querySelector('.twg-page-light');
+  const hero = flowDiagram?.closest('.twg-hero');
+  if (pageLight) {
+    let lightFrame;
+    let mousePosition;
+
+    function clearPointerLight() {
+      mousePosition = undefined;
+      cancelAnimationFrame(lightFrame);
+      hero?.classList.remove('has-pointer-light');
+      pageLight.classList.remove('is-visible');
+    }
+
+    function updatePointerLight() {
+      if (!mousePosition || reducedMotion.matches) return;
+      cancelAnimationFrame(lightFrame);
+      lightFrame = requestAnimationFrame(() => {
+        const { x, y } = mousePosition;
+        const target = document.elementFromPoint(x, y);
+        const heroBounds = hero?.getBoundingClientRect();
+        const overHero = Boolean(hero?.contains(target));
+
+        hero?.classList.toggle('has-pointer-light', overHero);
+        pageLight.classList.toggle('is-visible', Boolean(target) && !overHero);
+
+        if (!overHero) {
+          const header = target?.closest('#header');
+          const lightTop = heroBounds && y >= heroBounds.bottom ? Math.max(0, heroBounds.bottom) : 0;
+          const lightBottom = heroBounds && y < heroBounds.bottom && header
+            ? Math.max(0, window.innerHeight - header.getBoundingClientRect().bottom) : 0;
+          pageLight.style.setProperty('--page-light-x', `${x}px`);
+          pageLight.style.setProperty('--page-light-y', `${y}px`);
+          pageLight.style.setProperty('--page-light-top', `${lightTop}px`);
+          pageLight.style.setProperty('--page-light-bottom', `${lightBottom}px`);
+          return;
+        }
+
+        const diagramBounds = flowDiagram.getBoundingClientRect();
+        const heroX = x - heroBounds.left;
+        const heroY = y - heroBounds.top;
+        const diagramX = Math.max(0, Math.min(diagramBounds.width, x - diagramBounds.left));
+        const diagramY = Math.max(0, Math.min(diagramBounds.height, y - diagramBounds.top));
+
+        hero.style.setProperty('--hero-light-x', `${heroX}px`);
+        hero.style.setProperty('--hero-light-y', `${heroY}px`);
+        hero.style.setProperty('--diagram-light-x', `${diagramX}px`);
+        hero.style.setProperty('--diagram-light-y', `${diagramY}px`);
+        hero.style.setProperty('--hero-drift-x', `${(heroX / heroBounds.width - .5) * 8}px`);
+        hero.style.setProperty('--hero-drift-y', `${(heroY / heroBounds.height - .5) * 10}px`);
+      });
+    }
+
+    document.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
+
+      mousePosition = { x: event.clientX, y: event.clientY };
+      updatePointerLight();
+    }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', clearPointerLight);
+    window.addEventListener('scroll', updatePointerLight, { passive: true });
+    window.addEventListener('blur', clearPointerLight);
+  }
+
   /**
    * Animation on scroll function and init
    */

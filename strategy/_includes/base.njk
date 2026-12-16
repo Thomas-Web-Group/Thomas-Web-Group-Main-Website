@@ -47,6 +47,7 @@
 </head>
 <body class="index-page{% if page.url == '/' %} twg-front{% else %} twg-interior{% endif %}">
 
+  <div class="twg-page-light" aria-hidden="true"></div>
   <a class="twg-skip" href="{{ page.url }}#main-content">Skip to content</a>
   {% include 'header.njk' %}
   {{ content | safe }}
